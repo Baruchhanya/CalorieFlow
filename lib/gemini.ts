@@ -12,9 +12,11 @@ export type AnalyzeLang = "he" | "en";
 
 export const GEMINI_MODEL = "gemini-3.1-flash-lite";
 
-// Pricing per 1M tokens (USD). Override via env vars when tariffs change.
-const INPUT_TOKEN_PRICE_PER_M = Number(process.env.GEMINI_INPUT_PRICE_PER_M ?? 0.1);
-const OUTPUT_TOKEN_PRICE_PER_M = Number(process.env.GEMINI_OUTPUT_PRICE_PER_M ?? 0.4);
+// Pricing per 1M tokens (USD) for gemini-3.1-flash-lite, paid tier (Dec 2026).
+// Audio input is $0.50/1M, so voice analyses are slightly under-counted.
+// Override via env vars when tariffs change.
+const INPUT_TOKEN_PRICE_PER_M = Number(process.env.GEMINI_INPUT_PRICE_PER_M ?? 0.25);
+const OUTPUT_TOKEN_PRICE_PER_M = Number(process.env.GEMINI_OUTPUT_PRICE_PER_M ?? 1.5);
 
 export interface GeminiUsage {
   promptTokens: number;
