@@ -491,11 +491,11 @@ export default function HomeClient({
   }, []);
 
   return (
-    <div className="min-h-screen pb-28 sm:pb-8" style={{ paddingBottom: "calc(7rem + env(safe-area-inset-bottom, 0px))" }}>
+    <div className="min-h-screen" style={{ paddingBottom: "calc(7rem + env(safe-area-inset-bottom, 0px))" }}>
 
       {/* ── HEADER ── */}
       <header className="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-line">
-        <div className="max-w-2xl mx-auto px-4 py-3">
+        <div className="max-w-2xl wide:max-w-5xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-2">
 
             {/* Left: logo + name */}
@@ -511,32 +511,32 @@ export default function HomeClient({
             {/* Right: controls */}
             <div className="flex items-center gap-1 shrink-0">
 
-              {/* History + Weight – שכפול של ה-bottom nav, מציגים רק בדסקטופ */}
+              {/* History + Weight – שכפול של ה-bottom nav, מציגים רק במסך רחב עם עכבר */}
               <Link href="/history" title={T.history}
-                className="hidden sm:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-ink-2 hover:bg-canvas">
+                className="hidden desk:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-ink-2 hover:bg-canvas">
                 <History className="w-3.5 h-3.5" />
                 <span>{T.history}</span>
               </Link>
               <Link href="/burn-predictor" title={lang === "he" ? "תחזית שריפת קלוריות" : "Burn predictor"}
-                className="hidden sm:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-ink-2 hover:bg-canvas">
+                className="hidden desk:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-ink-2 hover:bg-canvas">
                 <Flame className="w-3.5 h-3.5" />
                 <span>{lang === "he" ? "שריפה" : "Burn"}</span>
               </Link>
               <Link href="/weight" title={lang === "he" ? "מעקב משקל וגרפים" : "Weight & charts"}
-                className="hidden sm:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-ink-2 hover:bg-canvas">
+                className="hidden desk:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-ink-2 hover:bg-canvas">
                 <Scale className="w-3.5 h-3.5" />
                 <span>{lang === "he" ? "משקל" : "Weight"}</span>
               </Link>
 
               {isAdmin && (
                 <Link href="/admin" title={T.adminPageTitle}
-                  className="hidden sm:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-warn hover:bg-warn/10">
+                  className="hidden desk:flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors text-warn hover:bg-warn/10">
                   <Shield className="w-3.5 h-3.5" />
                   <span>{T.adminNavLabel}</span>
                 </Link>
               )}
 
-              <div className="hidden sm:block w-px h-4 mx-0.5 bg-line" />
+              <div className="hidden desk:block w-px h-4 mx-0.5 bg-line" />
 
               <button onClick={toggleLang}
                 className="px-2 py-1.5 rounded-lg text-xs font-bold transition-colors text-ink-2 hover:bg-canvas">
@@ -545,13 +545,13 @@ export default function HomeClient({
               </button>
 
               <button onClick={fetchEntries} title={T.refresh}
-                className="p-1.5 rounded-lg transition-colors hidden sm:block text-ink-2 hover:bg-canvas">
+                className="p-1.5 rounded-lg transition-colors hidden desk:block text-ink-2 hover:bg-canvas">
                 <RefreshCw className="w-3.5 h-3.5" />
               </button>
 
               {entries.length > 0 && (
                 <button onClick={handleClearAll} disabled={clearing}
-                  className="p-1.5 rounded-lg transition-colors hidden sm:block text-ink-3 hover:text-over hover:bg-over/10">
+                  className="p-1.5 rounded-lg transition-colors hidden desk:block text-ink-3 hover:text-over hover:bg-over/10">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -612,7 +612,7 @@ export default function HomeClient({
 
       {/* Past-day notice */}
       {isPast && (
-        <div className="max-w-2xl mx-auto px-4 pt-3 animate-slide-up">
+        <div className="max-w-2xl wide:max-w-5xl mx-auto px-4 pt-3 animate-slide-up">
           <div className="bg-warn/10 border border-warn/20 rounded-xl px-4 py-2.5 text-sm text-warn flex items-center justify-between">
             <span>{T.viewingPastDay(formatDate(date, lang))}</span>
             <button onClick={goToToday} className="text-warn font-bold hover:underline text-xs shrink-0 ms-2">{T.backToToday}</button>
@@ -622,7 +622,7 @@ export default function HomeClient({
 
       {/* Future-day (planned) notice */}
       {isFuture && (
-        <div className="max-w-2xl mx-auto px-4 pt-3 animate-slide-up">
+        <div className="max-w-2xl wide:max-w-5xl mx-auto px-4 pt-3 animate-slide-up">
           <div className="bg-brand-50 border border-brand-100 rounded-xl px-4 py-2.5 text-sm text-brand-700 flex items-center justify-between">
             <span>{T.viewingFutureDay(formatDate(date, lang))}</span>
             <button onClick={goToToday} className="text-brand-700 font-bold hover:underline text-xs shrink-0 ms-2">{T.backToToday}</button>
@@ -631,8 +631,12 @@ export default function HomeClient({
       )}
 
       {/* ── MAIN ── */}
-      <main className="max-w-2xl mx-auto px-4 py-4 flex flex-col gap-4">
-
+      {/* One column on phones; two columns when wide (unfolded Duo in landscape,
+          tablets, desktop). The column wrappers are display:contents on narrow
+          screens, so the explicit `order` keeps the original single-column flow. */}
+      <main className="max-w-2xl wide:max-w-5xl mx-auto px-4 py-4 flex flex-col gap-4 wide:grid wide:grid-cols-2 wide:items-start">
+       <div className="contents wide:flex wide:flex-col wide:gap-4">
+        <div className="order-1">
         <TodaySummaryCard
           entries={entries}
           goalCalories={goalCalories}
@@ -642,21 +646,30 @@ export default function HomeClient({
           onGoalCaloriesChange={isPast ? undefined : setGoalCaloriesInvalidating}
           onBurnedChange={setCaloriesBurnedInvalidating}
         />
+        </div>
 
+        <div className="order-3">
+          <CalorieHistorySection initialData={balanceHistory} />
+        </div>
+
+        {/* Weekly weight average — links to the full weight tracker */}
+        <div className="order-4">
+          <WeeklyWeightCard entries={weightEntries} />
+        </div>
+       </div>
+
+       <div className="contents wide:flex wide:flex-col wide:gap-4">
+        <div className="order-2">
         <FoodInput
           onEntriesAdded={handleNewEntries}
           currentDate={date}
           initialPresets={mealPresets}
           initialSuggestions={mealSuggestions}
         />
-
-        <CalorieHistorySection initialData={balanceHistory} />
-
-        {/* Weekly weight average — links to the full weight tracker */}
-        <WeeklyWeightCard entries={weightEntries} />
+        </div>
 
         {/* Meal list */}
-        <section className="animate-slide-up">
+        <section className="order-5 animate-slide-up">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-[11px] font-semibold text-ink-3 uppercase tracking-widest flex items-center gap-2">
               {lang === "he" ? (isToday ? "מה אכלת היום" : "מה אכלת") : (isToday ? "Today's Log" : "Daily Log")}
@@ -703,12 +716,13 @@ export default function HomeClient({
             </div>
           )}
         </section>
+       </div>
       </main>
 
       <footer className="pb-2 text-center text-xs text-ink-3 mt-2">{T.poweredBy}</footer>
 
-      {/* ── BOTTOM NAV (mobile) ── */}
-      <nav className="fixed z-40 sm:hidden inset-x-4 mx-auto max-w-sm rounded-full bg-surface/90 backdrop-blur-md border border-line shadow-lg transition-transform duration-300"
+      {/* ── BOTTOM NAV (touch devices and narrow screens) ── */}
+      <nav className="fixed z-40 desk:hidden inset-x-4 mx-auto max-w-sm rounded-full bg-surface/90 backdrop-blur-md border border-line shadow-lg transition-transform duration-300"
         style={{
           bottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))",
           transform: "translateY(var(--keyboard-offset, 0))",

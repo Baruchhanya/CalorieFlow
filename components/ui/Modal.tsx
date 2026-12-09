@@ -48,7 +48,7 @@ export default function Modal({
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45 animate-fade-in"
     >
       <div
-        className={`bg-surface rounded-t-2xl sm:rounded-2xl shadow-xl w-full ${maxWidthClass} max-h-[92vh] overflow-y-auto animate-slide-up sm:animate-scale-in`}
+        className={`bg-surface rounded-t-2xl sm:rounded-2xl shadow-xl w-full ${maxWidthClass} max-h-[92dvh] overflow-y-auto animate-slide-up sm:animate-scale-in`}
         role="dialog"
         aria-modal="true"
       >

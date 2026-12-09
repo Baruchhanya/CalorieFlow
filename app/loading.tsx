@@ -2,9 +2,9 @@
 // batch, so first open paints an app-shaped skeleton instead of a blank page.
 export default function Loading() {
   return (
-    <div className="min-h-screen pb-28 sm:pb-8">
+    <div className="min-h-screen pb-28">
       <header className="sticky top-0 z-40 bg-surface border-b border-line">
-        <div className="max-w-2xl mx-auto px-4 py-3">
+        <div className="max-w-2xl wide:max-w-5xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 shrink-0">
               <div className="w-8 h-8 rounded-lg bg-canvas animate-pulse-soft" />
@@ -20,7 +20,7 @@ export default function Loading() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-4 flex flex-col gap-4">
+      <main className="max-w-2xl wide:max-w-5xl mx-auto px-4 py-4 flex flex-col gap-4">
         <div className="h-40 bg-surface rounded-(--radius-card) border border-line animate-pulse-soft" />
         <div className="h-28 bg-surface rounded-(--radius-card) border border-line animate-pulse-soft" style={{ opacity: 0.75 }} />
         <div className="flex flex-col gap-2.5">

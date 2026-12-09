@@ -79,7 +79,7 @@ function LoginContent() {
     <div className="min-h-screen flex" style={{ direction: lang === "he" ? "rtl" : "ltr" }}>
 
       {/* Left / top panel – branding */}
-      <div className="hidden sm:flex flex-col justify-between w-96 p-10 text-white relative overflow-hidden bg-brand-700">
+      <div className="hidden md:flex flex-col justify-between w-96 p-10 text-white relative overflow-hidden bg-brand-700">
         {/* Pattern */}
         <div className="absolute inset-0 opacity-10"
           style={{ backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
@@ -112,7 +112,7 @@ function LoginContent() {
 
         <div className="w-full max-w-sm flex flex-col gap-6">
           {/* Mobile logo */}
-          <div className="sm:hidden flex flex-col items-center gap-3 mb-2">
+          <div className="md:hidden flex flex-col items-center gap-3 mb-2">
             <div className="w-20 h-20 rounded-3xl overflow-hidden shadow-xl ring-4 ring-brand-100">
               <Image src="/logo.png" alt="CalorieFlow" width={80} height={80} className="w-full h-full object-cover" />
             </div>
@@ -123,7 +123,7 @@ function LoginContent() {
           </div>
 
           {/* Desktop title */}
-          <div className="hidden sm:block">
+          <div className="hidden md:block">
             <h2 className="text-2xl font-bold text-ink">{T.title}</h2>
             <p className="text-ink-3 text-sm mt-1">{T.subtitle}</p>
           </div>
@@ -144,7 +144,7 @@ function LoginContent() {
           </button>
 
           {/* Mobile features */}
-          <div className="sm:hidden flex flex-col gap-2">
+          <div className="md:hidden flex flex-col gap-2">
             {FEATURES.map((f, i) => (
               <div key={i} className="flex items-center gap-3 bg-surface border border-line rounded-xl px-4 py-2.5 shadow-(--shadow-card)">
                 <span className="text-brand-600">{f.icon}</span>

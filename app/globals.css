@@ -35,6 +35,14 @@
   --shadow-card: 0 1px 2px rgb(28 27 24 / 0.05), 0 1px 3px rgb(28 27 24 / 0.04);
 }
 
+/* Layout variants.
+   desk: wide screen with a mouse — header nav instead of the bottom bar.
+         Touch devices (phones, an unfolded iPhone Duo, iPads) keep the bottom
+         bar at any width, so it's keyed on the pointer, not just the width.
+   wide: room for two columns (unfolded Duo in landscape, tablets, desktop). */
+@custom-variant desk (@media (width >= 40rem) and (hover: hover) and (pointer: fine));
+@custom-variant wide (@media (width >= 55rem));
+
 @layer base {
   html {
     direction: rtl;
